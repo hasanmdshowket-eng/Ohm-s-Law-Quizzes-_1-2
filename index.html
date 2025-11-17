@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ohm's Law Exam (Grade 9)</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #f0f4f8; /* Light blue-grey background */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #d1d9e4;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* Vivid Header */
+        header {
+            background: linear-gradient(135deg, #0d47a1, #1e88e5); /* Deep blue gradient */
+            color: #ffffff;
+            padding: 30px 40px;
+            text-align: center;
+            border-bottom: 5px solid #fbc02d; /* Golden accent */
+        }
+        header h1 {
+            margin: 0;
+            font-size: 44px;
+            font-weight: 700;
+        }
+        header p {
+            margin: 5px 0 0;
+            font-size: 22px;
+            opacity: 0.9;
+        }
+
+        /* Exam Form Styling */
+        #examForm {
+            padding: 40px;
+        }
+
+        .exam-set-title {
+            font-size: 32px;
+            color: #0d47a1;
+            border-bottom: 3px solid #1e88e5;
+            padding-bottom: 10px;
+            margin: 20px 0 30px 0;
+        }
+
+        /* Question Styling */
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px dashed #b0bec5;
+        }
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .question-text-thai {
+            font-size: 20px;
+            font-weight: normal;
+            color: #455a64;
+            margin-top: 5px;
+        }
+
+        /* MCQ Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .options label {
+            font-size: 20px;
+            padding: 10px 15px;
+            border: 1px solid #d1d9e4;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .options label:hover {
+            background-color: #f5f8fa;
+        }
+        .options input[type="radio"] {
+            margin-right: 12px;
+            transform: translateY(2px);
+        }
+
+        /* Open-Ended Input */
+        .open-ended-input {
+            width: 100%;
+            height: 120px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 18px;
+            padding: 12px;
+            border: 1px solid #c0c9d6;
+            border-radius: 5px;
+            margin-top: 15px;
+            resize: vertical;
+        }
+
+        /* Hint Block */
+        .hint {
+            font-size: 18px;
+            font-style: italic;
+            color: #546e7a;
+            background-color: #fafafa;
+            padding: 12px;
+            border: 1px solid #e0e6ec;
+            border-left: 4px solid #fbc02d;
+            border-radius: 0 5px 5px 0;
+            margin-top: 20px;
+        }
+
+        /* Submit Button */
+        #submitBtn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: 700;
+            font-family: "Times New Roman", Times, serif;
+            color: #ffffff;
+            background-color: #28a745; /* Vivid green */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s ease;
+        }
+        #submitBtn:hover {
+            background-color: #218838;
+        }
+
+        /* Download Section */
+        #downloadSection {
+            text-align: center;
+            padding: 30px 40px;
+            background-color: #f5f8fa;
+            border-top: 1px solid #d1d9e4;
+        }
+        #downloadBtn {
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: "Times New Roman", Times, serif;
+            color: #ffffff;
+            background-color: #1e88e5; /* Vivid blue */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #downloadBtn:hover {
+            background-color: #1565c0;
+        }
+
+        /* Report Section */
+        #reportSection {
+            padding: 40px;
+            background-color: #fff;
+        }
+        .report-header {
+            font-size: 32px;
+            color: #0d47a1;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .report-summary {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+            background-color: #e3f2fd;
+            border: 2px solid #90caf9;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .report-summary-thai {
+            font-size: 20px;
+            font-weight: normal;
+        }
+        .report-note {
+            font-size: 18px;
+            font-style: italic;
+            color: #3f51b5;
+            background-color: #e8eaf6;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .report-question {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 25px;
+        }
+        .report-answer {
+            font-size: 18px;
+            padding-left: 20px;
+        }
+        .correct {
+            color: #2e7d32; /* Dark green */
+        }
+        .incorrect {
+            color: #c62828; /* Dark red */
+        }
+        .model-answer {
+            background-color: #fffde7; /* Light yellow */
+            border: 1px solid #fbc02d;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Ohm's Law Final Exam</h1>
+            <p>Grade 9 Science / วิทยาศาสตร์ ม.3</p>
+        </header>
+
+        <form id="examForm">
+            <!-- === SET 1: MULTIPLE CHOICE QUESTIONS === -->
+            <section id="set1">
+                <h2 class="exam-set-title">Set 1: Multiple Choice Questions</h2>
+
+                <!-- Q1 -->
+                <div class="question" id="q1">
+                    <p class="question-text">1. What does Ohm's Law describe the relationship between?</p>
+                    <p class="question-text-thai">Ohm's Law อธิบายความสัมพันธ์ระหว่างอะไร?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> a) Power, energy, and time</label>
+                        <label><input type="radio" name="q1" value="b"> b) Voltage, current, and resistance</label>
+                        <label><input type="radio" name="q1" value="c"> c) Force, mass, and acceleration</label>
+                        <label><input type="radio" name="q1" value="d"> d) Speed, distance, and time</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Think about the three main quantities we measure in electrical circuits. / คิดถึงปริมาณทั้งสามที่เราวัดในวงจรไฟฟ้า</p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="question" id="q2">
+                    <p class="question-text">2. What is the unit of electrical resistance?</p>
+                    <p class="question-text-thai">หน่วยของความต้านทานไฟฟ้าคืออะไร?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> a) Ampere (A)</label>
+                        <label><input type="radio" name="q2" value="b"> b) Volt (V)</label>
+                        <label><input type="radio" name="q2" value="c"> c) Ohm (Ω)</label>
+                        <label><input type="radio" name="q2" value="d"> d) Watt (W)</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> The unit is named after the same scientist as the law. / หน่วยนี้ตั้งชื่อตามนักวิทยาศาสตร์เดียวกับกฎ</p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="question" id="q3">
+                    <p class="question-text">3. A circuit has a voltage of 12V and resistance of 3Ω. What is the current?</p>
+                    <p class="question-text-thai">วงจรมีแรงดัน 12V และความต้านทาน 3Ω กระแสเท่าไหร่?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> a) 4A</label>
+                        <label><input type="radio" name="q3" value="b"> b) 36A</label>
+                        <label><input type="radio" name="q3" value="c"> c) 0.25A</label>
+                        <label><input type="radio" name="q3" value="d"> d) 9A</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Cover 'I' in the Ohm's Law triangle, which gives you V ÷ R. / ปิดตัว 'I' ในสามเหลี่ยมกฎโอห์ม จะได้ V ÷ R</p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="question" id="q4">
+                    <p class="question-text">4. Which instrument is used to measure electric current?</p>
+                    <p class="question-text-thai">เครื่องมือชนิดใดใช้วัดกระแสไฟฟ้า?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> a) Voltmeter / มิเตอร์วัดแรงดัน</label>
+                        <label><input type="radio" name="q4" value="b"> b) Ammeter / มิเตอร์วัดกระแส</label>
+                        <label><input type="radio" name="q4" value="c"> c) Ohmmeter / มิเตอร์วัดความต้านทาน</label>
+                        <label><input type="radio" name="q4" value="d"> d) Barometer / มิเตอร์วัดความกดอากาศ</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> The name contains the unit it measures. / ชื่อของมันมีหน่วยที่วัดอยู่ด้วย</p>
+                </div>
+                
+                <!-- Q5 -->
+                <div class="question" id="q5">
+                    <p class="question-text">5. Based on the data (Trial 1), what is the resistance? V = 20V, I = 2A.</p>
+                    <p class="question-text-thai">จากข้อมูล (การทดลองที่ 1) ความต้านทานคือเท่าไหร่? V = 20V, I = 2A.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> a) 5Ω</label>
+                        <label><input type="radio" name="q5" value="b"> b) 10Ω</label>
+                        <label><input type="radio" name="q5" value="c"> c) 40Ω</label>
+                        <label><input type="radio" name="q5" value="d"> d) 0.1Ω</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Use the formula R = V ÷ I. / ใช้สูตร R = V ÷ I</p>
+                </div>
+
+                <!-- Q6 -->
+                <div class="question" id="q6">
+                    <p class="question-text">6. In the water analogy, what does water pressure represent?</p>
+                    <p class="question-text-thai">ในอุปมาอุปไมยน้ำ แรงดันน้ำแทนอะไร?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> a) Resistance / ความต้านทาน</label>
+                        <label><input type="radio" name="q6" value="b"> b) Current / กระแส</label>
+                        <label><input type="radio" name="q6" value="c"> c) Voltage / แรงดันไฟฟ้า</label>
+                        <label><input type="radio" name="q6" value="d"> d) Power / พลังงาน</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Pressure pushes water through pipes, just like electrical force pushes electrons. / แรงดันดันน้ำให้ไหลในท่อ เหมือนแรงไฟฟ้าดันอิเล็กตรอนให้เคลื่อนที่</p>
+                </div>
+
+                <!-- Q7 -->
+                <div class="question" id="q7">
+                    <p class="question-text">7. A light bulb in Thailand operates at 220V and draws 2.2A of current. What is its resistance?</p>
+                    <p class="question-text-thai">หลอดไฟในประเทศไทยทำงานที่ 220V และใช้กระแส 2.2A ความต้านทานเท่าไหร่?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> a) 50Ω</label>
+                        <label><input type="radio" name="q7" value="b"> b) 100Ω</label>
+                        <label><input type="radio" name="q7" value="c"> c) 484Ω</label>
+                        <label><input type="radio" name="q7" value="d"> d) 200Ω</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Rearrange Ohm's Law to R = V ÷ I. / จัดเรียงกฎโอห์มใหม่เป็น R = V ÷ I</p>
+                </div>
+
+                <!-- Q8 -->
+                <div class="question" id="q8">
+                    <p class="question-text">8. On a V-I graph (V on y-axis, I on x-axis), a point is at (2A, 10V). What is the resistance?</p>
+                    <p class="question-text-thai">บนกราฟ V-I (V แกน y, I แกน x) มีจุดที่ (2A, 10V) ความต้านทานคือเท่าไหร่?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> a) 2Ω</label>
+                        <label><input type="radio" name="q8" value="b"> b) 5Ω</label>
+                        <label><input type="radio" name="q8" value="c"> c) 10Ω</label>
+                        <label><input type="radio" name="q8" value="d"> d) 20Ω</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Resistance equals the slope (V ÷ I). / ความต้านทานเท่ากับความชัน (V ÷ I)</p>
+                </div>
+
+                <!-- Q9 -->
+                <div class="question" id="q9">
+                    <p class="question-text">9. If voltage remains constant and resistance increases, what happens to current?</p>
+                    <p class="question-text-thai">ถ้าแรงดันคงที่และความต้านทานเพิ่มขึ้น กระแสจะเป็นอย่างไร?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> a) Increases / เพิ่มขึ้น</label>
+                        <label><input type="radio" name="q9" value="b"> b) Decreases / ลดลง</label>
+                        <label><input type="radio" name="q9" value="c"> c) Remains the same / เหมือนเดิม</label>
+                        <label><input type="radio" name="q9" value="d"> d) Becomes zero / เป็นศูนย์</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Current is inversely proportional to resistance (I = V ÷ R). / กระแสสัมพันธ์ผกผันกับความต้านทาน</p>
+                </div>
+
+                <!-- Q10 -->
+                <div class="question" id="q10">
+                    <p class="question-text">10. A smartphone charger provides 5V and the phone draws 2A. What is the effective resistance?</p>
+                    <p class="question-text-thai">ที่ชาร์จโทรศัพท์ให้ 5V และโทรศัพท์ใช้กระแส 2A ความต้านทานมีประสิทธิภาพเท่าไหร่?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> a) 0.4Ω</label>
+                        <label><input type="radio" name="q10" value="b"> b) 2.5Ω</label>
+                        <label><input type="radio" name="q10" value="c"> c) 10Ω</label>
+                        <label><input type="radio" name="q10" value="d"> d) 7Ω</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Use R = V ÷ I. The charger voltage is applied across the phone's circuit. / ใช้ R = V ÷ I แรงดันจากที่ชาร์จใช้กับวงจรโทรศัพท์</p>
+                </div>
+                
+                <!-- Q11 -->
+                <div class="question" id="q11">
+                    <p class="question-text">11. Which formula is INCORRECT based on Ohm's Law?</p>
+                    <p class="question-text-thai">สูตรใดผิดตามกฎของโอห์ม?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="a"> a) V = I × R</label>
+                        <label><input type="radio" name="q11" value="b"> b) I = V ÷ R</label>
+                        <label><input type="radio" name="q11" value="c"> c) R = I ÷ V</label>
+                        <label><input type="radio" name="q11" value="d"> d) R = V ÷ I</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Rearrange V = I × R to solve for R. Division order matters! / จัดเรียง V = I × R เพื่อหา R ลำดับการหารสำคัญ!</p>
+                </div>
+
+                <!-- Q12 -->
+                <div class="question" id="q12">
+                    <p class="question-text">12. What is the missing value? V = 8V, R = 2Ω, I = ?</p>
+                    <p class="question-text-thai">ค่าที่หายไปคืออะไร? V = 8V, R = 2Ω, I = ?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="a"> a) 4A</label>
+                        <label><input type="radio" name="q12" value="b"> b) 6A</label>
+                        <label><input type="radio" name="q12" value="c"> c) 16A</label>
+                        <label><input type="radio" name="q12" value="d"> d) 0.25A</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Use the formula I = V ÷ R. / ใช้สูตร I = V ÷ R</p>
+                </div>
+
+                <!-- Q13 -->
+                <div class="question" id="q13">
+                    <p class="question-text">13. On a V-I graph, Resistor A has a steeper slope than Resistor B. Which has higher resistance?</p>
+                    <p class="question-text-thai">บนกราฟ V-I, ตัวต้านทาน A มีความชันมากกว่าตัวต้านทาน B. ตัวใดมีความต้านทานสูงกว่า?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="a"> a) Resistor A / ตัวต้านทาน A</label>
+                        <label><input type="radio" name="q13" value="b"> b) Resistor B / ตัวต้านทาน B</label>
+                        <label><input type="radio" name="q13" value="c"> c) Both equal / เท่ากัน</label>
+                        <label><input type="radio" name="q13" value="d"> d) Cannot tell / บอกไม่ได้</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> The steeper the line (more vertical), the higher the resistance. / เส้นยิ่งชันขึ้น (ตั้งชัน) ยิ่งแสดงความต้านทานสูง</p>
+                </div>
+
+                <!-- Q14 -->
+                <div class="question" id="q14">
+                    <p class="question-text">14. Which of the following is a limitation of Ohm's Law?</p>
+                    <p class="question-text-thai">ข้อใดเป็นการจำกัดของกฎโอห์ม?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="a"> a) It only works for DC circuits at constant temperature / ใช้ได้เฉพาะวงจร DC ที่อุณหภูมิคงที่</label>
+                        <label><input type="radio" name="q14" value="b"> b) It works for all circuits / ใช้ได้กับทุกวงจร</label>
+                        <label><input type="radio" name="q14" value="c"> c) It only applies to metals / ใช้เฉพาะโลหะ</label>
+                        <label><input type="radio" name="q14" value="d"> d) It requires high voltage / ต้องการแรงดันสูง</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Think about what conditions might change a resistor's value. / คิดถึงสภาวะที่อาจเปลี่ยนค่าความต้านทาน</p>
+                </div>
+
+                <!-- Q15 -->
+                <div class="question" id="q15">
+                    <p class="question-text">15. If the voltage across a resistor triples while its resistance stays the same, what happens to the current?</p>
+                    <p class="question-text-thai">ถ้าแรงดันข้ามตัวต้านทานเพิ่มเป็น 3 เท่า ขณะที่ความต้านทานคงเดิม กระแสจะเป็นอย่างไร?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="a"> a) Triples / เพิ่มเป็น 3 เท่า</label>
+                        <label><input type="radio" name="q15" value="b"> b) Becomes one-third / ลดเหลือหนึ่งในสาม</label>
+                        <label><input type="radio" name="q15" value="c"> c) Stays the same / เหมือนเดิม</label>
+                        <label><input type="radio" name="q15" value="d"> d) Becomes nine times / เพิ่มเป็น 9 เท่า</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Current is directly proportional to voltage (I ∝ V). / กระแสสัมพันธ์โดยตรงกับแรงดัน</p>
+                </div>
+
+                <!-- Q16 -->
+                <div class="question" id="q16">
+                    <p class="question-text">16. Three resistors (2Ω, 3Ω, and 5Ω) are connected in series to a 20V battery. What is the total current?</p>
+                    <p class="question-text-thai">ตัวต้านทานสามตัว (2Ω, 3Ω, และ 5Ω) เชื่อมอนุกรมกับแบตเตอรี่ 20V กระแสรวมเท่าไหร่?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q16" value="a"> a) 10A</label>
+                        <label><input type="radio" name="q16" value="b"> b) 4A</label>
+                        <label><input type="radio" name="q16" value="c"> c) 2A</label>
+                        <label><input type="radio" name="q16" value="d"> d) 0.5A</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> First find total series resistance (R_total = R₁ + R₂ + R₃), then use I = V ÷ R_total. / หาความต้านทานรวมอนุกรมก่อน แล้วใช้ I = V ÷ R_total</p>
+                </div>
+
+                <!-- Q17 -->
+                <div class="question" id="q17">
+                    <p class="question-text">17. A circuit draws 0.5A at 10V. What is the current when voltage is increased to 20V?</p>
+                    <p class="question-text-thai">วงจรใช้กระแส 0.5A ที่ 10V กระแสจะเป็นเท่าไรเมื่อแรงดันเพิ่มเป็น 20V?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q17" value="a"> a) 0.25A</label>
+                        <label><input type="radio" name="q17" value="b"> b) 0.5A</label>
+                        <label><input type="radio" name="q17" value="c"> c) 1A</label>
+                        <label><input type="radio" name="q17" value="d"> d) 2A</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Find resistance first (R = V ÷ I), then use it to find new current. Resistance stays constant. / หาความต้านทานก่อน แล้วใช้หากระแสใหม่ ความต้านทานคงเดิม</p>
+                </div>
+
+                <!-- Q18 -->
+                <div class="question" id="q18">
+                    <p class="question-text">18. What does the slope of a V-I graph represent?</p>
+                    <p class="question-text-thai">ความชันของกราฟ V-I แทนอะไร?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q18" value="a"> a) Power / พลังงาน</label>
+                        <label><input type="radio" name="q18" value="b"> b) Resistance / ความต้านทาน</label>
+                        <label><input type="radio" name="q18" value="c"> c) Current / กระแส</label>
+                        <label><input type="radio" name="q18" value="d"> d) Energy / พลังงาน</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Remember that slope = rise (ΔV) ÷ run (ΔI), which matches the Ohm's Law formula. / ความชัน = สูง (ΔV) ÷ กว้าง (ΔI) เหมือนสูตรโอห์ม</p>
+                </div>
+
+                <!-- Q19 -->
+                <div class="question" id="q19">
+                    <p class="question-text">19. A rice cooker in Thailand operates at 220V with a resistance of 55Ω. What current does it draw?</p>
+                    <p class="question-text-thai">หม้อหุงข้าวในไทยทำงานที่ 220V ด้วยความต้านทาน 55Ω ใช้กระแสเท่าไหร่?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q19" value="a"> a) 4A</label>
+                        <label><input type="radio" name="q19" value="b"> b) 0.25A</label>
+                        <label><input type="radio" name="q19" value="c"> c) 2A</label>
+                        <label><input type="radio" name="q19" value="d"> d) 5A</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Use I = V ÷ R with Thailand's standard voltage. / ใช้ I = V ÷ R กับแรงดันมาตรฐานไทย</p>
+                </div>
+
+                <!-- Q20 -->
+                <div class="question" id="q20">
+                    <p class="question-text">20. Find R1 and V2: (Trial 1: V=15V, I=5A, R1=?) (Trial 2: V2=?, I=2A, R=6Ω)</p>
+                    <p class="question-text-thai">หา R1 และ V2: (ทดลอง 1: V=15V, I=5A, R1=?) (ทดลอง 2: V2=?, I=2A, R=6Ω)</p>
+                    <div class="options">
+                        <label><input type="radio" name="q20" value="a"> a) 3Ω and 12V</label>
+                        <label><input type="radio" name="q20" value="b"> b) 5Ω and 8V</label>
+                        <label><input type="radio" name="q20" value="c"> c) 3Ω and 8V</label>
+                        <label><input type="radio" name="q20" value="d"> d) 5Ω and 12V</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> For the first row, find R. For the second row, find V. Each calculation uses the same formula structure. / แถวแรกหา R แถวสองหา V ใช้โครงสูตรเดียวกัน</p>
+                </div>
+
+                <!-- Q21 -->
+                <div class="question" id="q21">
+                    <p class="question-text">21. A laptop charger operates at 19V and supplies 3.42A. What is its effective resistance?</p>
+                    <p class="question-text-thai">ที่ชาร์จโน๊ตบุ๊คทำงานที่ 19V และให้กระแส 3.42A ความต้านทานมีประสิทธิภาพเท่าไหร่?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q21" value="a"> a) 5.56Ω</label>
+                        <label><input type="radio" name="q21" value="b"> b) 6.5Ω</label>
+                        <label><input type="radio" name="q21" value="c"> c) 65Ω</label>
+                        <label><input type="radio" name="q21" value="d"> d) 0.18Ω</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Use R = V ÷ I and round to two decimal places. / ใช้ R = V ÷ I แล้วปัดทศนิยมสองตำแหน่ง</p>
+                </div>
+
+                <!-- Q22 -->
+                <div class="question" id="q22">
+                    <p class="question-text">22. What happens to a resistor's resistance if it gets very hot?</p>
+                    <p class="question-text-thai">ความต้านทานของตัวต้านทานจะเป็นอย่างไรถ้ามันร้อนมาก?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q22" value="a"> a) It always stays the same / คงเดิมเสมอ</label>
+                        <label><input type="radio" name="q22" value="b"> b) It usually increases / มักเพิ่มขึ้น</label>
+                        <label><input type="radio" name="q22" value="c"> c) It usually decreases / มักลดลง</label>
+                        <label><input type="radio" name="q22" value="d"> d) It becomes zero / เป็นศูนย์</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Most conductors increase resistance with temperature, which is why Ohm's Law has limitations. / ตัวนำส่วนใหญ่เพิ่มความต้านทานเมื่ออุณหภูมิสูงขึ้น</p>
+                </div>
+
+                <!-- Q23 -->
+                <div class="question" id="q23">
+                    <p class="question-text">23. At what voltage will the current be 1.5A for a resistor with constant resistance of 8Ω?</p>
+                    <p class="question-text-thai">ที่แรงดันเท่าไรจะได้กระแส 1.5A สำหรับตัวต้านทานคงที่ 8Ω?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q23" value="a"> a) 5.33V</label>
+                        <label><input type="radio" name="q23" value="b"> b) 9.5V</label>
+                        <label><input type="radio" name="q23" value="c"> c) 12V</label>
+                        <label><input type="radio" name="q23" value="d"> d) 10.67V</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> Use V = I × R. Plotting this would be a linear graph. / ใช้ V = I × R การพล็อตจะเป็นเส้นตรง</p>
+                </div>
+
+                <!-- Q24 -->
+                <div class="question" id="q24">
+                    <p class="question-text">24. An electric fan has a resistance of 40Ω and draws 5.5A. What voltage is it operating at?</p>
+                    <p class="question-text-thai">พัดลมไฟฟ้ามีความต้านทาน 40Ω และใช้กระแส 5.5A ทำงานที่แรงดันเท่าไร?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q24" value="a"> a) 200V</label>
+                        <label><input type="radio" name="q24" value="b"> b) 220V</label>
+                        <label><input type="radio" name="q24" value="c"> c) 240V</label>
+                        <label><input type="radio" name="q24" value="d"> d) 110V</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> This tests if you know Thailand's standard voltage and can calculate it. / ทดสอบว่าคุณรู้แรงดันมาตรฐานไทยและคำนวณได้</p>
+                </div>
+
+                <!-- Q25 -->
+                <div class="question" id="q25">
+                    <p class="question-text">25. A circuit has 0.25A current at 5V. If voltage increases by 15V (to 20V total), what is the new current?</p>
+                    <p class="question-text-thai">วงจรมีกระแส 0.25A ที่ 5V ถ้าแรงดันเพิ่มขึ้น 15V (เป็น 20V รวม) กระแสใหม่เท่าไหร่?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q25" value="a"> a) 0.25A</label>
+                        <label><input type="radio" name="q25" value="b"> b) 0.5A</label>
+                        <label><input type="radio" name="q25" value="c"> c) 1A</label>
+                        <label><input type="radio" name="q25" value="d"> d) 1.25A</label>
+                    </div>
+                    <p class="hint"><strong>Hint:</strong> First find resistance with original values, then use it to calculate new current. Resistance is constant. / หาความต้านทานกับค่าเดิมก่อน แล้วใช้หากระแสใหม่</p>
+                </div>
+
+            </section>
+
+            <!-- === SET 2: OPEN-ENDED QUESTIONS === -->
+            <section id="set2">
+                <h2 class="exam-set-title">Set 2: Open-Ended Questions</h2>
+
+                <!-- Q26 -->
+                <div class="question" id="q26">
+                    <p class="question-text">26. State Ohm's Law in your own words.</p>
+                    <p class="question-text-thai">กล่าวกฎของโอห์มด้วยคำของคุณเอง</p>
+                    <textarea class="open-ended-input" id="q26_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Remember the relationship between voltage, current, and resistance. / จำความสัมพันธ์ระหว่างแรงดัน กระแส และความต้านทาน</p>
+                </div>
+
+                <!-- Q27 -->
+                <div class="question" id="q27">
+                    <p class="question-text">27. What are the units for voltage, current, and resistance?</p>
+                    <p class="question-text-thai">หน่วยของแรงดัน กระแส และความต้านทานคืออะไร?</p>
+                    <textarea class="open-ended-input" id="q27_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Think V, A, Ω. / คิดถึง V, A, Ω</p>
+                </div>
+
+                <!-- Q28 -->
+                <div class="question" id="q28">
+                    <p class="question-text">28. Calculate the missing value: V = 24V, R = 6Ω, I = ?</p>
+                    <p class="question-text-thai">คำนวณค่าที่หายไป: V = 24V, R = 6Ω, I = ?</p>
+                    <textarea class="open-ended-input" id="q28_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Use I = V ÷ R. / ใช้ I = V ÷ R</p>
+                </div>
+
+                <!-- Q29 -->
+                <div class="question" id="q29">
+                    <p class="question-text">29. A graph shows voltage on the y-axis and current on the x-axis. What does the slope represent?</p>
+                    <p class="question-text-thai">กราฟแสดงแรงดันแกน y และกระแสแกน x ความชันแทนอะไร?</p>
+                    <textarea class="open-ended-input" id="q29_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Slope = Δy ÷ Δx, which matches an Ohm's Law formula. / ความชัน = Δy ÷ Δx เหมือนสูตรโอห์ม</p>
+                </div>
+
+                <!-- Q30 -->
+                <div class="question" id="q30">
+                    <p class="question-text">30. Explain the water analogy for electrical resistance.</p>
+                    <p class="question-text-thai">อธิบายอุปมาอุปไมยน้ำสำหรับความต้านทานไฟฟ้า</p>
+                    <textarea class="open-ended-input" id="q30_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Think about what makes it harder for water to flow through a pipe. / คิดถึงอะไรที่ทำให้น้ำไหลในท่อยากขึ้น</p>
+                </div>
+
+                <!-- Q31 -->
+                <div class="question" id="q31">
+                    <p class="question-text">31. A Thai rice cooker operates at 220V with a current of 4A. Show the calculation for its resistance.</p>
+                    <p class="question-text-thai">หม้อหุงข้าวไทยทำงานที่ 220V ด้วยกระแส 4A แสดงการคำนวณหาความต้านทาน</p>
+                    <textarea class="open-ended-input" id="q31_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Use R = V ÷ I and show your work. / ใช้ R = V ÷ I และแสดงขั้นตอน</p>
+                </div>
+
+                <!-- Q32 -->
+                <div class="question" id="q32">
+                    <p class="question-text">32. Three resistors (5Ω, 10Ω, and 15Ω) are connected in series with a 60V battery. What is the total current? Show your work.</p>
+                    <p class="question-text-thai">ตัวต้านทานสามตัว (5Ω, 10Ω, และ 15Ω) เชื่อมอนุกรมกับแบตเตอรี่ 60V กระแสรวมเท่าไหร่ แสดงขั้นตอนการทำงาน</p>
+                    <textarea class="open-ended-input" id="q32_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> First add resistances for series total, then use Ohm's Law. / บวกความต้านทานสำหรับรวมอนุกรมก่อน แล้วใช้กฎโอห์ม</p>
+                </div>
+
+                <!-- Q33 -->
+                <div class="question" id="q33">
+                    <p class="question-text">33. From the data table (Trial 1: 6V, 1A; Trial 2: 12V, 2A; Trial 3: 18V, 3A), calculate the resistance for each trial. What pattern do you observe?</p>
+                    <p class="question-text-thai">จากตารางข้อมูล (ทดลอง 1: 6V, 1A; ทดลอง 2: 12V, 2A; ทดลอง 3: 18V, 3A), คำนวณความต้านทานสำหรับแต่ละการทดลอง สังเกตรูปแบบอะไร?</p>
+                    <textarea class="open-ended-input" id="q33_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Calculate R = V ÷ I for each row. / คำนวณ R = V ÷ I สำหรับแต่ละแถว</p>
+                </div>
+
+                <!-- Q34 -->
+                <div class="question" id="q34">
+                    <p class="question-text">34. A phone charger outputs 5V, 2A. Calculate its effective resistance and explain what this means.</p>
+                    <p class="question-text-thai">ที่ชาร์จโทรศัพท์ให้ 5V, 2A คำนวณความต้านทานมีประสิทธิภาพและอธิบายว่าหมายถึงอะไร</p>
+                    <textarea class="open-ended-input" id="q34_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Use R = V ÷ I, then explain what resistance means in this context. / ใช้ R = V ÷ I แล้วอธิบายว่าความต้านทานหมายถึงอะไรในบริบทนี้</p>
+                </div>
+
+                <!-- Q35 -->
+                <div class="question" id="q35">
+                    <p class="question-text">35. Using the graph from Q8 (R=5Ω), determine the current at 15V.</p>
+                    <p class="question-text-thai">ใช้กราฟจากข้อ 8 (R=5Ω) หากระแสที่ 15V</p>
+                    <textarea class="open-ended-input" id="q35_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> You know the resistance is 5Ω. Use I = V ÷ R. / คุณรู้ว่าความต้านทานคือ 5Ω. ใช้ I = V ÷ R</p>
+                </div>
+
+                <!-- Q36 -->
+                <div class="question" id="q36">
+                    <p class="question-text">36. A student measures 0.2A through a resistor when 8V is applied. If voltage doubles to 16V, what is the new current? Explain your reasoning.</p>
+                    <p class="question-text-thai">นักเรียนวัดกระแส 0.2A ผ่านตัวต้านทานเมื่อใช้ 8V ถ้าแรงดันเพิ่มเป็น 2 เท่าเป็น 16V กระแสใหม่เท่าไหร่ อธิบายการให้เหตุผล</p>
+                    <textarea class="open-ended-input" id="q36_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> First find resistance, then calculate new current. Also explain the proportional relationship. / หาความต้านทานก่อน แล้วคำนวณกระแสใหม่ อธิบายความสัมพันธ์โดยตรงด้วย</p>
+                </div>
+
+                <!-- Q37 -->
+                <div class="question" id="q37">
+                    <p class="question-text">37. Why does Ohm's Law not apply perfectly to a light bulb filament when it gets very hot?</p>
+                    <p class="question-text-thai">ทำไมกฎโอห์มจึงใช้ไม่ได้อย่างสมบูรณ์กับเส้นลวดหลอดไฟเมื่อร้อนมาก?</p>
+                    <textarea class="open-ended-input" id="q37_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Consider what happens to resistance at high temperatures. / พิจารณาสิ่งที่เกิดขึ้นกับความต้านทานที่อุณหภูมิสูง</p>
+                </div>
+
+                <!-- Q38 -->
+                <div class="question" id="q38">
+                    <p class="question-text">38. From the data, calculate the missing voltage: I = 0.5A, R = 30Ω, V = ?</p>
+                    <p class="question-text-thai">จากข้อมูล คำนวณค่าแรงดันที่หายไป: I = 0.5A, R = 30Ω, V = ?</p>
+                    <textarea class="open-ended-input" id="q38_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Use V = I × R. / ใช้ V = I × R</p>
+                </div>
+
+                <!-- Q39 -->
+                <div class="question" id="q39">
+                    <p class="question-text">39. A hair dryer has settings (Low: 80Ω, Medium: 55Ω, High: 40Ω). At 220V, which setting draws the MOST current? Calculate it.</p>
+                    <p class="question-text-thai">ไดร์เป่าผมมีระดับ (ต่ำ: 80Ω, กลาง: 55Ω, สูง: 40Ω) ที่ 220V ระดับใดใช้กระแสมากที่สุด? คำนวณด้วย</p>
+                    <textarea class="open-ended-input" id="q39_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Highest current means LOWEST resistance. Calculate I = V ÷ R for the lowest R. / กระแสสูงสุดหมายถึงความต้านทานต่ำสุด. คำนวณ I = V ÷ R สำหรับ R ที่ต่ำที่สุด</description>
+                </div>
+
+                <!-- Q40 -->
+                <div class="question" id="q40">
+                    <p class="question-text">40. Create a word problem using Ohm's Law that involves a common Thai household appliance, then solve it.</p>
+                    <p class="question-text-thai">สร้างโจทย์ปัญหาคำพูดใช้กฎโอห์มที่เกี่ยวข้องกับเครื่องใช้ในบ้านไทยทั่วไป แล้วแก้มัน</p>
+                    <textarea class="open-ended-input" id="q40_input"></textarea>
+                    <p class="hint"><strong>Hint:</strong> Choose an appliance (rice cooker, fan, TV), give two values, ask for the third. / เลือกเครื่องใช้ (หม้อหุงข้าว พัดลม ทีวี) ให้สองค่า ถามค่าที่สาม</p>
+                </div>
+            </section>
+
+            <button type="button" id="submitBtn">Submit Exam / ส่งคำตอบ</button>
+        </form>
+
+        <!-- Download Section (Initially Hidden) -->
+        <section id="downloadSection" style="display: none;">
+            <button id="downloadBtn">Download Your Answer Sheet (.docx)</button>
+        </section>
+
+        <!-- Report Section (Initially Hidden) -->
+        <section id="reportSection" style="display: none;">
+            <!-- Content will be injected by JavaScript -->
+        </section>
+
+    </div>
+
+    <script>
+        // === 1. ANSWER KEYS ===
+
+        // Answers for MCQs (Set 1)
+        const mcqAnswers = {
+            q1: 'b', q2: 'c', q3: 'a', q4: 'b', q5: 'b',
+            q6: 'c', q7: 'b', q8: 'b', q9: 'b', q10: 'b',
+            q11: 'c', q12: 'a', q13: 'a', q14: 'a', q15: 'a',
+            q16: 'c', q17: 'c', q18: 'b', q19: 'a', q20: 'a',
+            q21: 'a', q22: 'b', q23: 'c', q24: 'b', q25: 'c'
+        };
+
+        // Model Answers for Open-Ended (Set 2)
+        const openEndedModelAnswers = {
+            q26: "Ohm's Law states that the current through a conductor is directly proportional to the voltage across it and inversely proportional to its resistance, assuming constant temperature.",
+            q27: "Voltage: Volts (V), Current: Amperes (A), Resistance: Ohms (Ω)",
+            q28: "4A (Calculation: I = V ÷ R = 24V ÷ 6Ω = 4A)",
+            q29: "The slope represents resistance (R = ΔV ÷ ΔI).",
+            q30: "Resistance is like the narrowness of a pipe. A narrower pipe (higher resistance) restricts the flow of water (current) even if the pressure (voltage) is high.",
+            q31: "R = V ÷ I = 220V ÷ 4A = 55Ω",
+            q32: "Step 1 (Total Resistance): R_total = R1 + R2 + R3 = 5Ω + 10Ω + 15Ω = 30Ω. Step 2 (Total Current): I = V ÷ R_total = 60V ÷ 30Ω = 2A.",
+            q33: "Trial 1: R = 6V ÷ 1A = 6Ω. Trial 2: R = 12V ÷ 2A = 6Ω. Trial 3: R = 18V ÷ 3A = 6Ω. The pattern is that the resistance is constant (6Ω).",
+            q34: "R = V ÷ I = 5V ÷ 2A = 2.5Ω. This means the phone's charging circuit provides 2.5 ohms of opposition to the current.",
+            q35: "3A (Calculation: I = V ÷ R = 15V ÷ 5Ω = 3A)",
+            q36: "0.4A. First, find resistance: R = V ÷ I = 8V ÷ 0.2A = 40Ω. Then, find new current: I = 16V ÷ 40Ω = 0.4A. The current doubled because the voltage doubled (direct proportionality).",
+            q37: "Because the resistance of the hot filament increases significantly with temperature, so it is not constant. Ohm's law requires constant resistance.",
+            q38: "15V (Calculation: V = I × R = 0.5A × 30Ω = 15V)",
+            q39: "The 'High' setting (lowest resistance) draws the most current. Calculation: I = V ÷ R = 220V ÷ 40Ω = 5.5A.",
+            q40: "(Example) Problem: A Thai television (TV) operates at 220V and has a resistance of 110Ω. What current does it draw? Solution: I = V ÷ R = 220V ÷ 110Ω = 2A."
+        };
+
+        // === 2. EVENT LISTENERS ===
+        const submitBtn = document.getElementById('submitBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        let answerSheetContent = ""; // To store text for download
+
+        submitBtn.addEventListener('click', gradeExam);
+        downloadBtn.addEventListener('click', downloadAnswerSheet);
+
+        // === 3. GRADING FUNCTION ===
+        function gradeExam() {
+            let mcqScore = 0;
+            const totalMcq = 25;
+            let reportHTML = "";
+            let answerSheetText = "Ohm's Law Exam - Answer Sheet\n";
+            answerSheetText += "==================================\n\n";
+
+            // --- Part 1: Grade MCQs ---
+            reportHTML += `<h2 class="exam-set-title">Set 1: MCQ Results</h2>`;
+            for (let i = 1; i <= totalMcq; i++) {
+                const qId = 'q' + i;
+                const correctAnswer = mcqAnswers[qId];
+                const studentAnswerEl = document.querySelector(`input[name="${qId}"]:checked`);
+                const studentAnswer = studentAnswerEl ? studentAnswerEl.value : "No Answer";
+
+                reportHTML += `<p class="report-question"><strong>Question ${i}:</strong> `;
+                answerSheetText += `Q${i} (MCQ): ${studentAnswer}\n`;
+
+                if (studentAnswer === correctAnswer) {
+                    mcqScore++;
+                    reportHTML += `<span class="correct">Correct</span></p>`;
+                    reportHTML += `<p class="report-answer correct">Your answer: ${studentAnswer}</p>`;
+                } else {
+                    reportHTML += `<span class="incorrect">Incorrect</span></p>`;
+                    reportHTML += `<p class="report-answer incorrect">Your answer: ${studentAnswer}</p>`;
+                    reportHTML += `<p class="report-answer correct">Correct answer: ${correctAnswer}</p>`;
+                }
+            }
+
+            // --- Part 2: Collate Open-Ended Answers ---
+            reportHTML += `<h2 class="exam-set-title" style="margin-top: 40px;">Set 2: Open-Ended Review</h2>`;
+            answerSheetText += "\n--- Open-Ended Answers ---\n\n";
+            for (let i = 26; i <= 40; i++) {
+                const qId = 'q' + i;
+                const studentAnswer = document.getElementById(qId + '_input').value.trim();
+                const modelAnswer = openEndedModelAnswers[qId];
+
+                answerSheetText += `Q${i}: ${studentAnswer}\n`;
+
+                reportHTML += `<p class="report-question"><strong>Question ${i}:</strong></p>`;
+                reportHTML += `<p class="report-answer"><strong>Your Answer:</strong> ${studentAnswer || "<em>(No Answer)</em>"}</p>`;
+                reportHTML += `<div class="model-answer"><strong>Model Answer:</strong> ${modelAnswer}</div>`;
+            }
+
+            // --- Part 3: Generate Final Report ---
+            const percentage = ((mcqScore / totalMcq) * 100).toFixed(1);
+            let summaryHTML = `
+                <h2 class="report-header">Grading Report / รายงานผลสอบ</h2>
+                <div class="report-summary">
+                    Your MCQ Score: ${mcqScore} / ${totalMcq} (${percentage}%)
+                    <br>
+                    <span class="report-summary-thai">คะแนนปรนัยของคุณ: ${mcqScore} / ${totalMcq} (${percentage}%)</span>
+                </div>
+                <div class="report-note">
+                    <strong>How to Read This Report (โปรดอ่าน):</strong>
+                    <br>
+                    This report automatically grades your <strong>Multiple Choice Questions (MCQs)</strong>. For the <strong>Open-Ended Questions</strong>, your answer is shown next to the 'Model Answer'. Please compare them carefully to self-assess your understanding.
+                    <br>
+                    <span class="report-summary-thai">รายงานนี้ตรวจคำตอบ<strong>ปรนัย (MCQ)</strong> อัตโนมัติ. สำหรับ<strong>คำถามอัตนัย (Open-Ended)</strong>, คำตอบของคุณจะแสดงเทียบกับ 'คำตอบตัวอย่าง'. กรุณาเปรียบเทียบคำตอบของคุณเพื่อประเมินความเข้าใจด้วยตนเอง.</span>
+                </div>
+            `;
+            
+            document.getElementById('reportSection').innerHTML = summaryHTML + reportHTML;
+            document.getElementById('reportSection').style.display = 'block';
+            document.getElementById('downloadSection').style.display = 'block';
+
+            // Store content for download
+            answerSheetContent = answerSheetText;
+
+            // Scroll to report
+            document.getElementById('reportSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // === 4. DOWNLOAD FUNCTION ===
+        function downloadAnswerSheet() {
+            if (answerSheetContent === "") {
+                alert("Please submit the exam first!");
+                return;
+            }
+
+            // This creates a DOCX file by leveraging the Mime type.
+            const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' " +
+                "xmlns:w='urn:schemas-microsoft-com:office:word' " +
+                "xmlns='http://www.w3.org/TR/REC-html40'>" +
+                "<head><meta charset='utf-8'><title>Ohm's Law Answer Sheet</title></head><body>";
+            
+            // Convert plain text newlines to <br> for HTML
+            const formattedContent = answerSheetContent.replace(/\n/g, '<br>');
+            
+            const footer = "</body></html>";
+            const sourceHTML = header + formattedContent + footer;
+
+            const source = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(sourceHTML);
+            
+            const fileDownloadLink = document.createElement("a");
+            document.body.appendChild(fileDownloadLink);
+            fileDownloadLink.href = source;
+            fileDownloadLink.download = 'Ohm_Law_Answer_Sheet.docx';
+            fileDownloadLink.click();
+            document.body.removeChild(fileDownloadLink);
+        }
+
+    </script>
+</body>
+</html>
